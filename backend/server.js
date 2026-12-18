@@ -10,8 +10,17 @@ const conectarDB = require('./config/db');
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// Configuración de CORS para permitir solicitudes desde el frontend en localhost:3000
-const origenesPermitidos = ['http://localhost:3000', 'http://127.0.0.1:3000'];
+// En Render el servidor está detrás de un proxy: así req.protocol es "https"
+// y las URLs de las fotos subidas salen con https
+app.set('trust proxy', 1);
+
+// Configuración de CORS: el frontend en localhost:3000 y, cuando está publicado,
+// la dirección de Vercel que viene en FRONTEND_URL (se pueden poner varias separadas por coma)
+const origenesPermitidos = [
+  'http://localhost:3000',
+  'http://127.0.0.1:3000',
+  ...(process.env.FRONTEND_URL || '').split(',').map((url) => url.trim().replace(/\/$/, '')).filter(Boolean)
+];
 app.use(
   cors({
     origin: (origin, callback) => {

@@ -1,4 +1,6 @@
-const API_BASE = 'http://localhost:5000/api';
+// Dirección del backend: en internet viene de la variable REACT_APP_API_URL
+// (se configura en Vercel); en el computador usa localhost.
+const API_BASE = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
 
 /**
  * Función centralizada para realizar peticiones al backend de Huellas en Casa
