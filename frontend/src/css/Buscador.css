@@ -1,0 +1,39 @@
+/* ── Buscador ─────────────────────────────────────── */
+.buscador {
+  position: relative;
+  flex: 0 1 300px;
+  min-width: 200px;
+}
+
+.buscador-icono {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.buscador-input {
+  width: 100%;
+  padding: 12px 16px 12px 42px;
+  border-radius: 999px;
+  border: 1px solid #E2E8F0;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 500;
+  outline: none;
+  background: #ffffff;
+  color: #1B2A4A;
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.buscador-input:focus {
+  border-color: #3E7B2E;
+  box-shadow: 0 0 0 3px rgba(62, 123, 46, 0.12);
+}
+
+.buscador-input::placeholder {
+  color: #94A3B8;
+  font-weight: 400;
+}

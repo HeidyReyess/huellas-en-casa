@@ -1,0 +1,125 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+* { box-sizing: border-box; }
+
+.app-contenedor {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Inter', sans-serif;
+  background-color: #EEF3EC;
+  background-image:
+    radial-gradient(circle at 8% 12%, rgba(226,163,61,0.10) 0%, transparent 40%),
+    radial-gradient(circle at 92% 8%, rgba(179,127,224,0.10) 0%, transparent 35%),
+    radial-gradient(circle at 50% 100%, rgba(110,143,115,0.10) 0%, transparent 45%);
+  background-attachment: fixed;
+}
+
+.app-main {
+  flex: 1;
+}
+
+input::placeholder { color: #8FA39B; }
+
+/* ══════════════════════════════════════════════════
+   FOOTER (Dark Slate Wave + Doodle)
+══════════════════════════════════════════════════ */
+.app-footer {
+  background-color: #212c38;
+  position: relative;
+  margin-top: 0;
+  padding-bottom: 40px;
+}
+
+.footer-wave-top {
+  width: 100%;
+  line-height: 0;
+  position: relative;
+  margin-top: -1px;
+}
+
+.footer-wave-svg {
+  display: block;
+  width: 100%;
+  height: 45px;
+}
+
+.footer-contenido {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 20px 28px 20px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+/* Center Branding Line with Paw icons */
+.footer-linea-marca {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 550px;
+  margin-top: 10px;
+}
+
+.footer-linea-izq, .footer-linea-der {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+}
+
+.footer-paw-texto {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+/* Bottom Right Doodle "Adoptar es amar ♡" */
+.footer-doodle-derecha {
+  position: absolute;
+  right: 28px;
+  bottom: 0px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.footer-doodle-texto {
+  font-family: 'Caveat', cursive;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.3px;
+  transform: rotate(-3deg);
+}
+
+.footer-doodle-subrayado {
+  width: 110px;
+  height: 2px;
+  background-color: rgba(255, 255, 255, 0.7);
+  border-radius: 2px;
+  margin-top: -4px;
+  transform: rotate(-2deg);
+}
+
+/* ── Responsive ──────────────────────────────────── */
+@media (max-width: 768px) {
+  .footer-contenido {
+    padding: 20px 16px;
+  }
+  
+  .footer-doodle-derecha {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    margin-top: 24px;
+    align-items: center;
+  }
+}
+

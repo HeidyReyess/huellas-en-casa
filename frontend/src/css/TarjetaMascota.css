@@ -1,0 +1,168 @@
+/* ══════════════════════════════════════════════════
+   TARJETA DE MASCOTA
+══════════════════════════════════════════════════ */
+.tarjeta {
+  background: #ffffff;
+  border-radius: 22px;
+  border: 1px solid #EEF2EC;
+  overflow: hidden;
+  box-shadow: 0 10px 26px rgba(27, 42, 74, 0.09);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.tarjeta:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px rgba(27, 42, 74, 0.13);
+}
+
+/* Imagen */
+.tarjeta-imagen {
+  position: relative;
+  height: 200px;
+  background: #F3FAEE;
+}
+
+.tarjeta-foto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.tarjeta-badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px 6px 8px;
+  border-radius: 999px;
+  background: #ffffff;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+}
+
+.tarjeta-badge.disponible {
+  color: #1E6B12;
+}
+
+.tarjeta-badge.adoptada {
+  color: #C53030;
+}
+
+/* Información */
+.tarjeta-info {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.tarjeta-nombre {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 26px;
+  font-weight: 600;
+  color: #1B2A4A;
+  margin: 0;
+}
+
+.tarjeta-descripcion {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: #1B2A4A;
+  line-height: 1.35;
+  margin: 0;
+  min-height: 2.7em;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tarjeta-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid #EEF2EC;
+  margin-bottom: 4px;
+}
+
+.tarjeta-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1B2A4A;
+}
+
+.tarjeta-meta-sep {
+  width: 1px;
+  height: 18px;
+  background: #D5DCE6;
+}
+
+/* Botones */
+.tarjeta-botones {
+  display: flex;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.tarjeta-btn-ver,
+.tarjeta-btn-verde {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 46px;
+  border-radius: 999px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+.tarjeta-btn-ver {
+  background: #ffffff;
+  border: 1.5px solid #2E9B1E;
+  color: #1E6B12;
+}
+
+.tarjeta-btn-ver:hover {
+  background: #EEF7E8;
+}
+
+.tarjeta-btn-verde {
+  border: none;
+  background: linear-gradient(90deg, #2E8B0E 0%, #3FAA1C 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 14px rgba(46, 139, 14, 0.28);
+}
+
+.tarjeta-btn-verde:hover {
+  transform: translateY(-2px);
+}
+
+.tarjeta-btn-verde:disabled {
+  background: #CBD5E1;
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
+}

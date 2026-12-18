@@ -1,0 +1,97 @@
+/* ── Filtros como dropdowns ──────────────────────── */
+.filtro-select-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #E2E8F0;
+  border-radius: 999px;
+  padding: 6px 16px;
+  background: #ffffff;
+  cursor: pointer;
+  flex: 1 1 0;
+  min-width: 120px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-sizing: border-box;
+}
+
+.filtro-select-wrapper:hover {
+  border-color: #B9D8A8;
+}
+
+.filtro-select-wrapper:focus-within {
+  border-color: #3E7B2E;
+  box-shadow: 0 0 0 3px rgba(62, 123, 46, 0.12);
+}
+
+.filtro-select-icono {
+  color: #1B2A4A;
+  flex-shrink: 0;
+}
+
+.filtro-select-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex: 1;
+}
+
+.filtro-select-label {
+  font-size: 11px;
+  color: #64748B;
+  font-weight: 600;
+  line-height: 1;
+  text-transform: none;
+}
+
+.filtro-select {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-family: inherit;
+  font-size: 13px;
+  color: #1B2A4A;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  line-height: 1.2;
+}
+/* Botón limpiar filtros */
+.filtro-btn-limpiar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  background: linear-gradient(90deg, #1E6B12 0%, #2E8B0E 100%);
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 15px 26px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s, transform 0.1s;
+  margin-left: auto;
+}
+
+.filtro-btn-limpiar:hover {
+  background: #1E6B12;
+}
+
+/* Celular: cada filtro ocupa todo el ancho */
+@media (max-width: 600px) {
+  .filtro-select-wrapper,
+  .filtro-btn-limpiar {
+    flex: 1 1 100%;
+    justify-content: center;
+    margin-left: 0;
+  }
+}
+
+.filtro-btn-limpiar:active {
+  transform: scale(0.98);
+}
