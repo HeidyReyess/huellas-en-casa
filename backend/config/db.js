@@ -7,7 +7,9 @@ const MONGO_URI = process.env.MONGO_URI || 'mongodb://localhost:27017/huellas_en
 // solo levante el servidor cuando la conexión esté lista.
 const conectarDB = async () => {
   await mongoose.connect(MONGO_URI);
-  console.log(`Conectado exitosamente a MongoDB en ${MONGO_URI}`);
+  // Se tapa el usuario y la contraseña para que no queden en los logs
+  const uriSegura = MONGO_URI.replace(/\/\/[^@]*@/, '//***@');
+  console.log(`Conectado exitosamente a MongoDB en ${uriSegura}`);
 };
 
 module.exports = conectarDB;
