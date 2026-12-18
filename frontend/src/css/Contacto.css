@@ -1,0 +1,413 @@
+/* ══════════════════════════════════════════════════
+   PÁGINA CONTACTO - Huellas en Casa
+══════════════════════════════════════════════════ */
+.contacto-pagina {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: #ffffff;
+}
+
+.contacto-body-container {
+  max-width: 1460px;
+  margin: 0 auto;
+  padding: 16px 32px 30px;
+}
+
+.contacto-main-grid {
+  display: grid;
+  grid-template-columns: 1fr 440px;
+  gap: 34px;
+  align-items: start;
+}
+
+/* ── Formulario ──────────────────────────────────── */
+.contacto-form-bloque {
+  background: #ffffff;
+  border: 1px solid #EEF2EC;
+  border-radius: 24px;
+  padding: 28px 32px 30px;
+  box-shadow: 0 8px 26px rgba(27, 42, 74, 0.07);
+}
+
+.contacto-form-header {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-bottom: 20px;
+}
+
+.contacto-form-icono {
+  width: 94px;
+  height: 94px;
+  border-radius: 50%;
+  background: #2E9B1E;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 8px 18px rgba(46, 155, 30, 0.28);
+}
+
+.contacto-seccion-titulo {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 36px;
+  font-weight: 700;
+  color: #0F1B33;
+  margin: 0;
+  line-height: 1.15;
+}
+
+.contacto-seccion-desc {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 19px;
+  font-weight: 500;
+  color: #0F1B33;
+  margin: 4px 0 0;
+}
+
+.contacto-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contacto-form-fila {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.contacto-input-wrapper {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border: 1.5px solid #E3E8E1;
+  border-radius: 12px;
+  padding: 0 20px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.contacto-input-wrapper:focus-within {
+  border-color: #2E9B1E;
+  box-shadow: 0 0 0 3px rgba(46, 155, 30, 0.12);
+}
+
+.contacto-input-icono {
+  color: #1B2A4A;
+  margin-right: 22px;
+  flex-shrink: 0;
+}
+
+.contacto-input-icono--top {
+  align-self: flex-start;
+  margin-top: 16px;
+}
+
+.contacto-input-wrapper input,
+.contacto-input-wrapper select,
+.contacto-input-wrapper textarea {
+  width: 100%;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 19px;
+  font-weight: 500;
+  color: #1B2A4A;
+  padding: 14px 0;
+}
+
+.contacto-input-wrapper input::placeholder,
+.contacto-input-wrapper textarea::placeholder {
+  color: #1B2A4A;
+  opacity: 0.85;
+}
+
+.contacto-input-wrapper select {
+  cursor: pointer;
+}
+
+.contacto-input-wrapper textarea {
+  resize: vertical;
+  min-height: 70px;
+}
+
+.contacto-input-wrapper--textarea {
+  align-items: flex-start;
+}
+
+.contacto-form-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.contacto-btn-enviar {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  background: linear-gradient(90deg, #2E9B1E 0%, #3FB022 100%);
+  color: #ffffff;
+  border: none;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
+  font-size: 24px;
+  padding: 16px 38px;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(46, 155, 30, 0.3);
+  transition: transform 0.15s, box-shadow 0.2s;
+}
+
+.contacto-btn-enviar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(46, 155, 30, 0.35);
+}
+
+.contacto-gracias {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(90deg, rgba(238, 247, 232, 0) 0%, #F2F9EC 30%);
+  padding: 8px 14px;
+  border-radius: 12px;
+}
+
+.contacto-gracias span {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  font-style: italic;
+  color: #1E6B12;
+}
+
+.contacto-exito {
+  background-color: #E3F4D8;
+  border: 1px solid #2E9B1E;
+  color: #1E6B12;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 16px;
+  margin-bottom: 18px;
+}
+
+/* Error del formulario */
+.contacto-error {
+  background: #FDE8E4;
+  border: 1px solid #F8B4A8;
+  color: #C53030;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 16px;
+  margin-bottom: 18px;
+}
+
+.contacto-btn-enviar:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ── Columna derecha ─────────────────────────────── */
+.contacto-lateral {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.contacto-mapa-bloque,
+.contacto-horarios-bloque {
+  border: 1px solid #DCEBD0;
+  border-radius: 22px;
+  padding: 22px;
+  box-shadow: 0 6px 18px rgba(27, 42, 74, 0.06);
+}
+
+.contacto-mapa-bloque {
+  background: #EAF5E1;
+}
+
+.contacto-horarios-bloque {
+  background: linear-gradient(180deg, #F3FAEE 0%, #EEF7E8 100%);
+}
+
+.contacto-card-titulo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.contacto-card-titulo h2 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 25px;
+  font-weight: 700;
+  color: #0F1B33;
+  margin: 0;
+}
+
+.contacto-mapa-container {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #D4E6C7;
+  margin-bottom: 14px;
+}
+
+.contacto-mapa-container iframe {
+  display: block;
+}
+
+.contacto-mapa-etiqueta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 10px;
+}
+
+.etiqueta-texto {
+  display: flex;
+  flex-direction: column;
+}
+
+.etiqueta-texto strong {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: #0F1B33;
+}
+
+.etiqueta-texto span {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: #1B2A4A;
+}
+
+/* Horarios */
+.contacto-horario-contenido {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.horario-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.horario-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.horario-icono {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 3px 8px rgba(27, 42, 74, 0.08);
+}
+
+.horario-textos {
+  display: flex;
+  flex-direction: column;
+}
+
+.horario-textos strong {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: #0F1B33;
+}
+
+.horario-textos span {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: #1B2A4A;
+}
+
+.horario-esperamos {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.horario-esperamos-texto {
+  font-family: 'Caveat', cursive;
+  font-size: 32px;
+  font-weight: 700;
+  color: #0F1B33;
+  transform: rotate(-8deg);
+  line-height: 1;
+}
+
+.horario-esperamos-trazo {
+  width: 130px;
+  height: 18px;
+  margin: 2px 0 6px;
+  transform: rotate(-6deg);
+}
+
+/* Olas verdes de abajo */
+.contacto-olas {
+  display: block;
+  width: 100%;
+  height: 90px;
+}
+
+/* ── Responsive ──────────────────────────────────── */
+@media (max-width: 1100px) {
+  .contacto-main-grid {
+    grid-template-columns: 1fr 360px;
+  }
+  .contacto-seccion-titulo {
+    font-size: 30px;
+  }
+  .contacto-btn-enviar {
+    font-size: 20px;
+    padding: 14px 30px;
+  }
+}
+
+@media (max-width: 900px) {
+  .contacto-main-grid {
+    grid-template-columns: 1fr;
+  }
+  .contacto-body-container {
+    padding: 16px 16px 30px;
+  }
+}
+
+@media (max-width: 600px) {
+  .contacto-form-fila {
+    grid-template-columns: 1fr;
+  }
+  .contacto-form-header {
+    gap: 16px;
+  }
+  .contacto-form-icono {
+    width: 64px;
+    height: 64px;
+  }
+  .contacto-seccion-titulo {
+    font-size: 24px;
+  }
+  .contacto-seccion-desc {
+    font-size: 15px;
+  }
+}
