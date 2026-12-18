@@ -278,3 +278,10 @@
     height: 130px;
   }
 }
+
+/* Celular pequeño: sin las rayitas a los lados del botón "Adopta, es amor" para que quepa */
+@media (max-width: 480px) {
+  .cta-rayas-btn {
+    display: none;
+  }
+}

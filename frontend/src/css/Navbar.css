@@ -262,6 +262,26 @@
   background: #fde8e4;
 }
 
+/* ── Menú ☰ del celular ───────────────────────────── */
+/* En el computador el contenedor "no existe": enlaces y acciones quedan en la fila como antes */
+.navbar-menu {
+  display: contents;
+}
+
+/* El botón ☰ solo aparece en el celular */
+.navbar-btn-menu {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border: none;
+  border-radius: 14px;
+  background: #eaf3e3;
+  color: #1B2A4A;
+  cursor: pointer;
+}
+
 /* ── Responsive ──────────────────────────────────── */
 @media (max-width: 990px) {
   .navbar-paw-lila {
@@ -302,5 +322,89 @@
   .navbar-logo {
     height: 56px;
     margin-bottom: 0;
+  }
+}
+
+/* Celular: logo a la izquierda, ☰ a la derecha y menú desplegable */
+@media (max-width: 768px) {
+  .navbar-contenido {
+    padding: 6px 14px;
+  }
+
+  .navbar-logo {
+    height: 50px;
+  }
+
+  .navbar-btn-menu {
+    display: inline-flex;
+  }
+
+  .navbar-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 16px 18px;
+    background: #ffffff;
+    border-top: 1px solid #eaefea;
+    box-shadow: 0 12px 24px rgba(27, 42, 74, 0.12);
+  }
+
+  .navbar-menu.abierto {
+    display: flex;
+  }
+
+  .navbar-enlaces {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+  }
+
+  .navbar-link {
+    padding: 12px 14px;
+    border-radius: 12px;
+  }
+
+  .navbar-link-activo {
+    background: #eaf3e3;
+  }
+
+  .navbar-link-activo::after {
+    display: none;
+  }
+
+  .navbar-acciones {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid #eaefea;
+  }
+
+  .navbar-btn-buscar,
+  .navbar-divisor {
+    display: none;
+  }
+
+  .navbar-auth-botones {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .navbar-link-login,
+  .navbar-btn-registro {
+    justify-content: center;
+  }
+
+  .navbar-link-login {
+    border: 1.5px solid #d4e7cb;
+  }
+
+  .navbar-auth-usuario {
+    justify-content: space-between;
   }
 }

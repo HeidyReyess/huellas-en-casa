@@ -1,4 +1,7 @@
 .App {
   margin: 0;
   padding: 0;
+  /* Si algo queda más ancho que la pantalla del celular, no aparece la barra
+     para mover de lado. "clip" (y no "hidden") para no dañar el Navbar pegado arriba */
+  overflow-x: clip;
 }

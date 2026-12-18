@@ -466,3 +466,18 @@
     height: 80px;
   }
 }
+
+/* Celular pequeño: la frase "Ellos también merecen un hogar" baja a la esquina
+   de la foto para no taparse con "Más que mascotas" ni con el título */
+@media (max-width: 480px) {
+  .hero-nota-hogar {
+    top: auto;
+    bottom: 22px;
+    right: 12px;
+  }
+
+  .hero-nota-linea1,
+  .hero-nota-linea2 {
+    font-size: 22px;
+  }
+}

@@ -1,6 +1,6 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Search, Home, PawPrint, Phone, ShieldCheck, LogIn, User, LogOut, ClipboardList } from "lucide-react";
+import { Search, Home, PawPrint, Phone, ShieldCheck, LogIn, User, LogOut, ClipboardList, Menu, X } from "lucide-react";
 import { useAuth } from "../contexto/AuthContext";
 import logo from "../img/general/logo-huellas.png";
 import "../css/Navbar.css";
@@ -9,6 +9,14 @@ function Navbar() {
   const ubicacion = useLocation();
   const rutaActual = ubicacion.pathname;
   const { usuario, estaAutenticado, esAdmin, logout } = useAuth();
+  // Menú ☰ del celular: abierto o cerrado
+  const [menuAbierto, setMenuAbierto] = useState(false);
+  const cerrarMenu = () => setMenuAbierto(false);
+
+  // Al cambiar de página, el menú del celular se cierra
+  useEffect(() => {
+    setMenuAbierto(false);
+  }, [rutaActual]);
 
   const enlaces = [
     { texto: "Inicio", ruta: "/", icono: Home, relleno: false },
@@ -51,6 +59,19 @@ function Navbar() {
           </div>
         </Link>
 
+        {/* Botón ☰ (solo se ve en el celular) */}
+        <button
+          type="button"
+          className="navbar-btn-menu"
+          onClick={() => setMenuAbierto(!menuAbierto)}
+          aria-label={menuAbierto ? "Cerrar menú" : "Abrir menú"}
+          aria-expanded={menuAbierto}
+        >
+          {menuAbierto ? <X size={26} /> : <Menu size={26} />}
+        </button>
+
+        {/* En el computador se ve en una fila; en el celular es el panel que abre el ☰ */}
+        <div className={`navbar-menu ${menuAbierto ? "abierto" : ""}`}>
         {/* Enlaces centrales con letra gruesa e íconos */}
         <div className="navbar-enlaces">
           {enlaces.map((enlace) => {
@@ -60,6 +81,7 @@ function Navbar() {
               <Link
                 key={enlace.ruta}
                 to={enlace.ruta}
+                onClick={cerrarMenu}
                 className={`navbar-link ${esActivo ? "navbar-link-activo" : ""}`}
               >
                 <Icono
@@ -75,7 +97,7 @@ function Navbar() {
 
         {/* Acciones derecha: búsqueda, divisor, ingresar y registro grande */}
         <div className="navbar-acciones">
-          <Link to="/mascotas" className="navbar-btn-buscar" aria-label="Buscar mascotas">
+          <Link to="/mascotas" className="navbar-btn-buscar" aria-label="Buscar mascotas" onClick={cerrarMenu}>
             <Search size={21} color="#1B2A4A" strokeWidth={2.4} />
           </Link>
 
@@ -83,11 +105,11 @@ function Navbar() {
 
           {!estaAutenticado ? (
             <div className="navbar-auth-botones">
-              <Link to="/login" className="navbar-link-login">
+              <Link to="/login" className="navbar-link-login" onClick={cerrarMenu}>
                 <LogIn size={19} strokeWidth={2.3} />
                 <span>Ingresar</span>
               </Link>
-              <Link to="/registro" className="navbar-btn-registro">
+              <Link to="/registro" className="navbar-btn-registro" onClick={cerrarMenu}>
                 <User size={19} fill="#ffffff" color="#ffffff" />
                 <span>Registro</span>
               </Link>
@@ -100,7 +122,7 @@ function Navbar() {
               <button
                 type="button"
                 className="navbar-btn-salir"
-                onClick={logout}
+                onClick={() => { cerrarMenu(); logout(); }}
                 aria-label="Cerrar sesión"
               >
                 <LogOut size={16} />
@@ -108,6 +130,7 @@ function Navbar() {
               </button>
             </div>
           )}
+        </div>
         </div>
       </div>
     </nav>
