@@ -1,0 +1,418 @@
+/* ══════════════════════════════════════════════════
+   REGISTRO - Huellas en Casa
+══════════════════════════════════════════════════ */
+.registro-pagina {
+  position: relative;
+  overflow: hidden;
+  min-height: calc(100vh - 140px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px 90px;
+  background:
+    radial-gradient(ellipse 32% 50% at 0% 40%, #E3F1D8 0%, rgba(227, 241, 216, 0.6) 55%, transparent 75%),
+    radial-gradient(ellipse 25% 35% at 28% 30%, rgba(234, 243, 227, 0.9) 0%, transparent 70%),
+    #ffffff;
+}
+
+/* Colinas y ola de abajo */
+.registro-ondas {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Huellas de fondo */
+.registro-huella {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.registro-huella-1 { top: 70px; left: 3%; transform: rotate(-18deg); }
+.registro-huella-2 { top: 130px; left: 33%; transform: rotate(15deg); }
+.registro-huella-3 { top: 40px; right: 12%; transform: rotate(20deg); }
+.registro-huella-4 { top: 160px; right: 3%; transform: rotate(-12deg); }
+.registro-huella-5 { bottom: 190px; right: 15%; transform: rotate(-20deg); }
+
+/* Contenedor de 3 columnas */
+.registro-contenedor {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ── ZONA IZQUIERDA ──────────────────────────────── */
+.registro-zona-izquierda {
+  flex: 1;
+  position: relative;
+  min-height: 560px;
+}
+
+.registro-imagen {
+  position: absolute;
+  left: -30px;
+  bottom: -20px;
+  width: 470px;
+  height: auto;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.registro-corazon-doodle {
+  position: absolute;
+  top: 70px;
+  left: 300px;
+  width: 86px;
+  height: 80px;
+  transform: rotate(10deg);
+  z-index: 3;
+}
+
+/* ── ZONA CENTRO: tarjeta ────────────────────────── */
+.registro-tarjeta {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 20px;
+  padding: 120px 40px 30px;
+  background: #ffffff;
+  border: 1px solid #EAEFEA;
+  border-radius: 28px;
+  box-shadow: 0 16px 40px rgba(27, 42, 74, 0.1);
+  box-sizing: border-box;
+}
+
+.registro-badge {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.registro-badge-circulo {
+  position: relative;
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  background: #DDEFD3;
+  border: 6px solid #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(27, 42, 74, 0.12);
+}
+
+.registro-badge-mas {
+  position: absolute;
+  right: 22px;
+  bottom: 22px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #2E9B1E;
+  border: 3px solid #DDEFD3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.registro-badge-rayas {
+  position: absolute;
+  right: -40px;
+  top: 4px;
+  pointer-events: none;
+}
+
+.registro-encabezado {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.registro-titulo {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 40px;
+  font-weight: 700;
+  color: #1B2A4A;
+  margin: 0 0 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.registro-subtitulo {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  color: #1B2A4A;
+  margin: 0;
+}
+
+.registro-alerta-error {
+  background: #FEE2E2;
+  border: 1px solid #FCA5A5;
+  color: #DC2626;
+  padding: 12px 16px;
+  border-radius: 14px;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+/* Campos */
+.registro-cuerpo {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.registro-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.registro-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: #1B2A4A;
+}
+
+.registro-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.registro-input-icono {
+  position: absolute;
+  left: 22px;
+  color: #1B2A4A;
+  pointer-events: none;
+}
+
+.registro-input {
+  width: 100%;
+  height: 54px;
+  padding: 0 20px 0 58px;
+  border-radius: 999px;
+  border: 1.5px solid #E1E6EE;
+  background: #ffffff;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 17px;
+  color: #1B2A4A;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.registro-input--password {
+  background: #EEF1FA;
+  border-color: #DCE0F2;
+  padding-right: 56px;
+}
+
+.registro-input::placeholder {
+  color: #7C869E;
+}
+
+.registro-input:focus {
+  border-color: #2E9B1E;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(46, 155, 30, 0.15);
+}
+
+.registro-btn-ojo {
+  position: absolute;
+  right: 18px;
+  background: none;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+  color: #1B2A4A;
+  display: flex;
+}
+
+/* Botón */
+.registro-btn-crear {
+  width: 100%;
+  height: 60px;
+  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: linear-gradient(90deg, #2E8B0E 0%, #3FAA1C 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(46, 139, 14, 0.3);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.registro-btn-crear:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(46, 139, 14, 0.4);
+}
+
+.registro-btn-crear:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Divisor */
+.registro-divisor {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 16px 0 10px;
+}
+
+.registro-divisor-linea {
+  flex: 1;
+  height: 1.5px;
+  background: #E2E6EE;
+}
+
+/* Pie */
+.registro-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: #1B2A4A;
+}
+
+.registro-link-login {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #2E9B1E;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.registro-link-login:hover {
+  text-decoration: underline;
+}
+
+/* ── ZONA DERECHA: "Adopta, da amor" ─────────────── */
+.registro-zona-derecha {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 560px;
+}
+
+.registro-adopta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transform: rotate(-8deg);
+}
+
+.registro-adopta-linea {
+  font-family: 'Caveat', cursive;
+  font-size: clamp(4rem, 6vw, 5.6rem);
+  font-weight: 700;
+  color: #0F1B33;
+  line-height: 0.95;
+}
+
+.registro-adopta-amor {
+  color: #2E7D1A;
+}
+
+.registro-adopta-trazo {
+  width: 290px;
+  height: 68px;
+  margin-top: -16px;
+}
+
+/* ── Responsive ──────────────────────────────────── */
+@media (max-width: 1100px) {
+  .registro-zona-derecha {
+    display: none;
+  }
+  .registro-imagen {
+    width: 340px;
+    left: -20px;
+    bottom: -10px;
+  }
+  .registro-corazon-doodle {
+    left: 200px;
+  }
+}
+
+@media (max-width: 768px) {
+  .registro-pagina {
+    padding: 50px 16px 80px;
+  }
+  .registro-contenedor {
+    justify-content: center;
+  }
+  .registro-zona-izquierda,
+  .registro-huella-2 {
+    display: none;
+  }
+  .registro-tarjeta {
+    margin: 0;
+    padding: 100px 20px 26px;
+  }
+  .registro-badge-rayas {
+    display: none;
+  }
+  .registro-titulo {
+    font-size: 30px;
+  }
+  .registro-subtitulo {
+    font-size: 16px;
+  }
+  .registro-btn-crear {
+    font-size: 20px;
+    height: 54px;
+  }
+}
+
+/* Aviso cuando viene de presionar "Adoptar" */
+.registro-aviso-adopcion {
+  background: #EEF7E8;
+  border: 1.5px solid #9FD27A;
+  color: #1E6B12;
+  padding: 12px 16px;
+  border-radius: 14px;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 16px;
+}

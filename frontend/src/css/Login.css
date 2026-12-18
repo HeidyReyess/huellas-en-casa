@@ -1,0 +1,509 @@
+/* ══════════════════════════════════════════════════
+   LOGIN - Huellas en Casa
+   Rediseño según imagen de referencia login-objetivo
+══════════════════════════════════════════════════ */
+.login-pagina {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 30% 45% at 0% 35%, #E3F1D8 0%, rgba(227, 241, 216, 0.6) 55%, transparent 75%),
+    radial-gradient(ellipse 22% 30% at 26% 40%, rgba(234, 243, 227, 0.9) 0%, transparent 70%),
+    #ffffff;
+  min-height: calc(100vh - 140px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 70px 24px 60px 24px;
+}
+
+/* ── Ondas verdes grandes en la parte derecha e inferior ─ */
+.login-ondas-fondo {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 65%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.login-ondas-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ── Contenedor General de 3 Columnas ─────────────── */
+.login-contenedor {
+  max-width: 1360px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 5;
+}
+
+/* ── ZONA IZQUIERDA: Foto gato_perro, corazón y huellas ─ */
+.login-zona-izquierda {
+  flex: 1;
+  position: relative;
+  min-height: 480px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+}
+
+.login-imagen-wrapper {
+  position: absolute;
+  bottom: -50px;
+  left: -60px;
+  width: 480px;
+  height: 345px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.login-imagen-pets {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom left;
+  display: block;
+}
+
+.login-corazon-doodle {
+  position: absolute;
+  top: 30px;
+  left: 240px;
+  z-index: 4;
+  transform: rotate(8deg);
+  pointer-events: none;
+}
+
+.login-paw-lila {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.85;
+  z-index: 1;
+}
+
+.login-paw-lila-1 {
+  top: 15px;
+  left: 30px;
+  transform: rotate(-20deg);
+}
+
+.login-paw-lila-2 {
+  top: 140px;
+  left: 330px;
+  transform: rotate(15deg);
+}
+
+/* ── ZONA CENTRO: Tarjeta de Login ────────────────── */
+.login-tarjeta {
+  background: #ffffff;
+  border-radius: 28px;
+  box-shadow: 0 16px 40px rgba(27, 42, 74, 0.08);
+  border: 1px solid #eaefea;
+  width: 100%;
+  max-width: 520px;
+  padding: 118px 40px 32px 40px;
+  position: relative;
+  z-index: 10;
+  margin: 0 20px;
+}
+
+/* Círculo verde claro (#DDEFD3) de 110px con huella azul oscura */
+.login-badge-protruding {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-badge-circulo {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background-color: #DDEFD3;
+  border: 6px solid #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(27, 42, 74, 0.12);
+}
+
+.login-badge-rayas {
+  position: absolute;
+  right: -28px;
+  top: 18px;
+  pointer-events: none;
+}
+
+/* Encabezado */
+.login-encabezado {
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 24px;
+}
+
+.login-titulo {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 40px;
+  font-weight: 700;
+  color: #1B2A4A;
+  margin: 0 0 8px 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  letter-spacing: -0.5px;
+}
+
+.login-titulo-paw {
+  flex-shrink: 0;
+}
+
+.login-subtitulo {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 18px;
+  color: #1B2A4A;
+  margin: 0;
+  font-weight: 500;
+}
+
+/* Alerta de Error */
+.login-alerta-error {
+  background: #FEE2E2;
+  border: 1px solid #FCA5A5;
+  color: #DC2626;
+  padding: 12px 16px;
+  border-radius: 14px;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+/* Cuerpo / Campos */
+.login-cuerpo {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.login-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.login-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Fredoka', 'Quicksand', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #1B2A4A;
+}
+
+.login-label-icono {
+  color: #1B2A4A;
+  flex-shrink: 0;
+}
+
+.login-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.login-input-icono {
+  position: absolute;
+  left: 20px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Input fondo lila claro #EEF0FA, borde #DCE0F2, border-radius 999px, alto 60px */
+.login-input {
+  width: 100%;
+  height: 60px;
+  padding: 12px 20px 12px 54px;
+  border-radius: 999px;
+  border: 1.5px solid #DCE0F2;
+  background-color: #EEF0FA;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 1.05rem;
+  color: #1B2A4A;
+  outline: none;
+  transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+
+.login-input::placeholder {
+  color: #8D96B2;
+  font-family: 'Quicksand', sans-serif;
+}
+
+.login-input:focus {
+  border-color: #3E7B2E;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(62, 123, 46, 0.15);
+}
+
+/* Botón Iniciar Sesión ancho completo, alto 60px, degradado #2E8B0E a #4CAF1A */
+.login-btn-ingresar {
+  width: 100%;
+  height: 60px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: linear-gradient(90deg, #2E8B0E 0%, #4CAF1A 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(46, 139, 14, 0.3);
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+  margin-top: 6px;
+}
+
+.login-btn-ingresar:hover {
+  background: linear-gradient(90deg, #246e0b 0%, #3f9415 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(46, 139, 14, 0.4);
+}
+
+.login-btn-ingresar:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.login-btn-icono {
+  flex-shrink: 0;
+}
+
+/* Línea divisoria gris con pequeña huella azul en el centro */
+.login-divisor-fila {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 16px 0 10px 0;
+  width: 100%;
+}
+
+.login-divisor-linea {
+  flex: 1;
+  height: 1.5px;
+  background: #E2E6EE;
+}
+
+.login-divisor-paw {
+  flex-shrink: 0;
+  opacity: 0.9;
+}
+
+/* Enlace a Registro */
+.login-footer-link {
+  text-align: center;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #1B2A4A;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.login-link-registro {
+  color: #3E7B2E;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.2s, transform 0.2s;
+}
+
+.login-link-registro:hover {
+  color: #27521c;
+  text-decoration: underline;
+}
+
+.login-link-registro:hover .login-link-icono {
+  transform: translateX(3px);
+}
+
+/* ── ZONA DERECHA: "Adopta, da amor" ─────────────── */
+.login-zona-derecha {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  min-height: 480px;
+  padding: 20px 0;
+}
+
+.login-doodle-adopta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transform: rotate(-8deg);
+  text-align: left;
+}
+
+.login-adopta-linea1,
+.login-adopta-linea2 {
+  font-family: 'Caveat', cursive;
+  font-size: clamp(4.5rem, 6.2vw, 5.6rem);
+  font-weight: 700;
+  color: #1B2A4A;
+  line-height: 0.95;
+  letter-spacing: -1px;
+}
+
+.login-palabra-amor {
+  color: #3E7B2E;
+}
+
+.login-adopta-trazo-fila {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.login-adopta-subrayado {
+  flex-shrink: 0;
+}
+
+.login-adopta-corazon {
+  flex-shrink: 0;
+  transform: rotate(10deg);
+  margin-top: -8px;
+}
+
+.login-paw-verde-top {
+  position: absolute;
+  top: 40px;
+  right: 28%;
+  transform: rotate(20deg);
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.login-paw-verde-bottom {
+  position: absolute;
+  bottom: 80px;
+  left: 16%;
+  transform: rotate(-15deg);
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+/* ── RESPONSIVE ──────────────────────────────────── */
+@media (max-width: 1100px) {
+  .login-zona-derecha {
+    display: none;
+  }
+
+  .login-imagen-wrapper {
+    width: 360px;
+    height: 270px;
+    left: -60px;
+    bottom: -40px;
+  }
+
+  .login-corazon-doodle {
+    left: 180px;
+  }
+}
+
+@media (max-width: 768px) {
+  .login-pagina {
+    padding: 60px 16px 40px 16px;
+  }
+
+  .login-contenedor {
+    justify-content: center;
+  }
+
+  .login-zona-izquierda {
+    display: none;
+  }
+
+  .login-tarjeta {
+    max-width: 100%;
+    margin: 0;
+    padding: 46px 20px 28px 20px;
+    border-radius: 24px;
+  }
+
+  .login-titulo {
+    font-size: 30px;
+  }
+
+  .login-subtitulo {
+    font-size: 16px;
+  }
+
+  .login-badge-circulo {
+    width: 90px;
+    height: 90px;
+  }
+
+  .login-badge-protruding {
+    top: -12px;
+  }
+
+  .login-tarjeta {
+    padding-top: 100px;
+  }
+
+  .login-badge-rayas {
+    display: none;
+  }
+
+  .login-btn-ingresar {
+    font-size: 19px;
+    height: 54px;
+  }
+
+  .login-input {
+    height: 54px;
+    font-size: 1rem;
+  }
+}
+
+/* Aviso cuando viene de presionar "Adoptar" */
+.login-aviso-adopcion {
+  background: #EEF7E8;
+  border: 1.5px solid #9FD27A;
+  color: #1E6B12;
+  padding: 12px 16px;
+  border-radius: 14px;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 16px;
+}
