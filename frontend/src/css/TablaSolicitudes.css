@@ -1,0 +1,771 @@
+/* ══════════════════════════════════════════════════
+   TABLA SOLICITUDES - Huellas en Casa
+══════════════════════════════════════════════════ */
+.tabla-solicitudes-contenedor {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tabla-solicitudes-vacia {
+  background: #ffffff;
+  border-radius: 20px;
+  border: 1px dashed #dce5df;
+  padding: 48px 20px;
+  text-align: center;
+  color: #5b6f68;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.tabla-solicitudes-alerta-exito {
+  background: #eef7f0;
+  border: 1px solid #c3e6cb;
+  color: #276738;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+}
+
+.tabla-solicitudes-alerta-error {
+  background: #fde8e4;
+  border: 1px solid #f8b4a8;
+  color: #c53030;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+}
+
+
+.solicitudes-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* ── Tarjeta ─────────────────────────────────────── */
+.sol-tarjeta {
+  background: #ffffff;
+  border-radius: 26px;
+  border: 1px solid #E3F0DA;
+  box-shadow: 0 12px 30px rgba(27, 42, 74, 0.08);
+  padding: 20px 26px 24px;
+}
+
+.sol-tarjeta.sol--aprobada {
+  border-color: #B8E08F;
+}
+
+.sol-tarjeta.sol--rechazada {
+  border-color: #F8C4C4;
+  opacity: 0.92;
+}
+
+/* Encabezado */
+.sol-header {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid #D6EDC6;
+}
+
+.sol-titulo {
+  flex: 1;
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(22px, 2.2vw, 32px);
+  font-weight: 600;
+  color: #1B2A4A;
+  margin: 0;
+}
+
+.sol-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.sol-badge--pendiente {
+  background: #FDEBA6;
+  color: #A15C07;
+}
+
+.sol-badge--entrevista {
+  background: #DCE6FB;
+  color: #2B4C9B;
+}
+
+.sol-badge--aprobada {
+  background: #DDF3CC;
+  color: #1E6B12;
+}
+
+.sol-badge--rechazada {
+  background: #FDE2E2;
+  color: #C53030;
+}
+
+/* Cuerpo */
+.sol-cuerpo {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 32px;
+  padding: 20px 0;
+  border-bottom: 1.5px solid #EEF2EC;
+}
+
+/* Mascota */
+.sol-mascota {
+  display: flex;
+  flex-direction: column;
+  background: #EAF7E1;
+  border-radius: 22px;
+  overflow: hidden;
+  align-self: start;
+}
+
+.sol-mascota-foto {
+  height: 260px;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #F3FAEE;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sol-mascota-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sol-mascota-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 16px 14px 18px;
+  text-align: center;
+}
+
+.sol-mascota-nombre {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 28px;
+  font-weight: 600;
+  color: #1B2A4A;
+  margin: 0;
+}
+
+.sol-mascota-tipo {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: #1B2A4A;
+}
+
+.sol-mascota-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 7px 20px;
+  border-radius: 999px;
+  background: #C9EDB1;
+  color: #1E6B12;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Datos */
+.sol-datos {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sol-subtitulo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: #1B2A4A;
+  margin: 4px 0 12px;
+}
+
+.sol-subtitulo--linea {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1.5px solid #E3E8EE;
+}
+
+.sol-lista-datos {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sol-lista-datos li {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 19px;
+  font-weight: 600;
+  color: #1B2A4A;
+  word-break: break-word;
+}
+
+.sol-lista-datos li svg {
+  flex-shrink: 0;
+}
+
+.sol-motivo {
+  margin: 0;
+  padding: 12px 22px;
+  border-radius: 16px;
+  background: #ECEFF8;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: #1B2A4A;
+  line-height: 1.45;
+}
+
+.sol-comentarios {
+  margin: 10px 0 0;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 15px;
+  font-style: italic;
+  color: #4A5A78;
+}
+
+.sol-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.sol-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: #ECEFF8;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: #1B2A4A;
+}
+
+/* Botones */
+.sol-acciones {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  padding-top: 22px;
+}
+
+.sol-btn-aprobar,
+.sol-btn-rechazar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  height: 66px;
+  border-radius: 999px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.sol-btn-aprobar {
+  border: none;
+  background: linear-gradient(90deg, #2E8B0E 0%, #3FAA1C 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 18px rgba(46, 139, 14, 0.3);
+}
+
+.sol-btn-aprobar:hover {
+  transform: translateY(-2px);
+}
+
+.sol-btn-rechazar {
+  border: 2px solid #F28B8B;
+  background: #FDE8EA;
+  color: #E11D2A;
+}
+
+.sol-btn-rechazar:hover {
+  background: #FBD5D9;
+}
+
+.sol-btn-aprobar:disabled,
+.sol-btn-rechazar:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ── Responsive ──────────────────────────────────── */
+@media (max-width: 900px) {
+  .sol-cuerpo {
+    grid-template-columns: 1fr;
+  }
+  .sol-mascota-foto {
+    height: 220px;
+  }
+}
+
+@media (max-width: 600px) {
+  .sol-tarjeta {
+    padding: 16px;
+  }
+  .sol-header {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .sol-badge {
+    font-size: 16px;
+    padding: 8px 16px;
+  }
+  .sol-acciones {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .sol-btn-aprobar,
+  .sol-btn-rechazar {
+    height: 56px;
+    font-size: 20px;
+  }
+  .sol-lista-datos li {
+    font-size: 16px;
+    gap: 14px;
+  }
+}
+
+/* ── Lista de chequeo del adoptante ──────────────── */
+.sol-chequeo-resumen {
+  margin-left: auto;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: #DDF3CC;
+  color: #1E6B12;
+  font-size: 16px;
+}
+
+.sol-chequeo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.sol-chequeo-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #F7FBF4;
+  border: 1px solid #E3F0DA;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #4A5A78;
+}
+
+.sol-chequeo-grupo strong {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1B2A4A;
+  margin-bottom: 2px;
+}
+
+.sol-chequeo-resumen.bajo {
+  background: #FDE2E2;
+  color: #C53030;
+}
+
+/* ── Estado entrevista ───────────────────────────── */
+.sol-tarjeta.sol--entrevista {
+  border-color: #B9CBF2;
+}
+
+/* ── Foto del espacio y motivo del rechazo ───────── */
+.sol-foto-espacio img {
+  width: 100%;
+  max-width: 420px;
+  max-height: 260px;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 1px solid #E3F0DA;
+}
+
+.sol-motivo-rechazo {
+  margin: 14px 0 0;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: #FFF5F5;
+  border: 1px solid #F8B4A8;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: #C53030;
+}
+
+/* ── Análisis con IA ─────────────────────────────── */
+.sol-ia {
+  margin-top: 18px;
+  padding: 18px 22px;
+  border-radius: 20px;
+  background: #F5F7FD;
+  border: 1.5px solid #CBD5EE;
+  border-left-width: 6px;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1B2A4A;
+}
+
+.sol-ia--bajo { border-left-color: #2E9B1E; }
+.sol-ia--medio { border-left-color: #F2C94C; }
+.sol-ia--alto { border-left-color: #E53E3E; }
+.sol-ia--nd { border-left-color: #A0AEC0; }
+
+.sol-ia-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.sol-ia-header h4 {
+  margin: 0;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.sol-ia-puntaje,
+.sol-ia-riesgo {
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #CBD5EE;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 16px;
+}
+
+.sol-ia-btn {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1.5px solid #2B4C9B;
+  background: #ffffff;
+  color: #2B4C9B;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sol-ia-btn:hover {
+  background: #ECEFF8;
+}
+
+.sol-ia-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.sol-ia-cuerpo {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.sol-ia-cuerpo p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.sol-ia-cuerpo ul {
+  margin: 4px 0 0;
+  padding-left: 22px;
+  line-height: 1.6;
+}
+
+.sol-ia-resumen {
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.sol-ia-recomendacion span {
+  font-weight: 500;
+  color: #4A5A78;
+}
+
+.sol-ia-nd {
+  margin: 10px 0 0;
+  color: #4A5A78;
+}
+
+/* ── Botón entrevista y cuadro de rechazo ────────── */
+.sol-acciones--tres {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.sol-btn-entrevista {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 66px;
+  border-radius: 999px;
+  border: 2px solid #9DB4EA;
+  background: #ECEFF8;
+  color: #2B4C9B;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sol-btn-entrevista:hover {
+  background: #DCE6FB;
+}
+
+.sol-btn-entrevista:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.sol-rechazo-cuadro {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: #FFF5F5;
+  border: 1.5px solid #F8B4A8;
+}
+
+.sol-rechazo-cuadro label {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: #C53030;
+}
+
+.sol-rechazo-cuadro textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1.5px solid #F8B4A8;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  resize: vertical;
+  outline: none;
+}
+
+.sol-rechazo-botones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.sol-btn-cancelar,
+.sol-btn-confirmar {
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sol-btn-cancelar {
+  border: 1.5px solid #CBD5E0;
+  background: #ffffff;
+  color: #4A5A78;
+}
+
+.sol-btn-confirmar {
+  border: none;
+  background: #E53E3E;
+  color: #ffffff;
+}
+
+.sol-btn-confirmar:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 900px) {
+  .sol-acciones--tres {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+/* ── Cita (entrevista o visita) ──────────────────── */
+.sol-cita-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 14px 0 0;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: #ECEFF8;
+  border: 1px solid #9DB4EA;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: #2B4C9B;
+}
+
+.sol-cita-info strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 17px;
+}
+
+.sol-cita-cuadro {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 18px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: #ECEFF8;
+  border: 1.5px solid #9DB4EA;
+}
+
+.sol-cita-cuadro > label {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: #2B4C9B;
+}
+
+.sol-cita-tipos {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sol-cita-tipo {
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1.5px solid #9DB4EA;
+  background: #ffffff;
+  color: #2B4C9B;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sol-cita-tipo.activo {
+  background: #2B4C9B;
+  border-color: #2B4C9B;
+  color: #ffffff;
+}
+
+.sol-cita-campos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.sol-cita-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sol-cita-campo span {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: #2B4C9B;
+}
+
+.sol-cita-campo input,
+.sol-cita-campo textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1.5px solid #9DB4EA;
+  background: #ffffff;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1B2A4A;
+  outline: none;
+}
+
+.sol-cita-campo textarea {
+  resize: vertical;
+}
+
+.sol-btn-confirmar-cita {
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: none;
+  background: #2B4C9B;
+  color: #ffffff;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sol-btn-confirmar-cita:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 700px) {
+  .sol-cita-campos {
+    grid-template-columns: 1fr;
+  }
+}
