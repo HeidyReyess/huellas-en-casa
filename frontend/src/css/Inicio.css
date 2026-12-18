@@ -1,0 +1,280 @@
+/* ══════════════════════════════════════════════════
+   PÁGINA INICIO - Huellas en Casa
+══════════════════════════════════════════════════ */
+.pagina-inicio {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: #ffffff;
+  overflow-x: hidden;
+}
+
+/* ── Sección ¿Cómo funciona? ──────────────────────── */
+.comofunciona-seccion {
+  padding: 40px 0 0 0;
+  background-color: #ffffff;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Huellas lilas grandes (#C9CCE8) a los lados de las tarjetas */
+.inicio-paw-lila {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.85;
+}
+
+.paw-lila-izq-1 {
+  top: 130px;
+  left: 24px;
+  transform: rotate(-18deg);
+}
+
+.paw-lila-izq-2 {
+  top: 310px;
+  left: 34px;
+  transform: rotate(15deg);
+}
+
+.paw-lila-der-1 {
+  top: 140px;
+  right: 28px;
+  transform: rotate(18deg);
+}
+
+.paw-lila-der-2 {
+  top: 320px;
+  right: 24px;
+  transform: rotate(-16deg);
+}
+
+.comofunciona-container {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 0 24px;
+  position: relative;
+  z-index: 5;
+}
+
+/* ── Encabezado (título 56px en una sola línea y subtítulo 20px) ── */
+.comofunciona-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.comofunciona-titulo-fila {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 8px;
+}
+
+.comofunciona-titulo {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 56px;
+  font-weight: 700;
+  color: #1B2A4A;
+  margin: 0;
+  white-space: nowrap;
+  letter-spacing: -0.6px;
+  line-height: 1.1;
+}
+
+.comofunciona-rayas-svg {
+  width: 44px;
+  height: 40px;
+  flex-shrink: 0;
+}
+
+.comofunciona-subtitulo {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #1B2A4A;
+  margin: 10px 0 0 0;
+}
+
+/* ── Grid de 3 Tarjetas ───────────────────────────── */
+.pasos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 36px;
+  align-items: stretch;
+  margin-bottom: 0;
+}
+
+/* ── Zona del Botón "Adopta, es amor" y Ondas ─────── */
+.comofunciona-cta-area {
+  position: relative;
+  margin-top: 50px;
+  width: 100%;
+}
+
+.comofunciona-cta-wrapper {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 0 24px;
+}
+
+.cta-boton-fila {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  position: relative;
+  z-index: 12;
+}
+
+.cta-rayas-btn {
+  flex-shrink: 0;
+}
+
+/* Píldora grande azul oscuro #1B2A4A (padding 22px 48px, texto 28px) */
+.btn-adopta-amor {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background-color: #1B2A4A;
+  color: #ffffff;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
+  font-size: 28px;
+  padding: 22px 48px;
+  border-radius: 999px;
+  text-decoration: none;
+  box-shadow: 0 8px 26px rgba(27, 42, 74, 0.28);
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn-adopta-amor:hover {
+  background-color: #273d6b;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(27, 42, 74, 0.38);
+}
+
+.btn-adopta-paw,
+.btn-adopta-heart {
+  flex-shrink: 0;
+}
+
+/* Huellas alrededor del botón */
+.cta-paw-gris-izq {
+  position: absolute;
+  left: 20%;
+  top: 14px;
+  transform: rotate(-16deg);
+  pointer-events: none;
+  z-index: 8;
+  opacity: 0.9;
+}
+
+.cta-paw-verde-der {
+  position: absolute;
+  right: 18%;
+  top: -18px;
+  transform: rotate(18deg);
+  pointer-events: none;
+  z-index: 8;
+  opacity: 0.95;
+}
+
+/* Corazón verde de trazo a la izquierda extendiéndose sobre la onda */
+.cta-doodle-corazon-wrapper {
+  position: absolute;
+  left: 0;
+  bottom: 110px;
+  width: 380px;
+  height: 160px;
+  pointer-events: none;
+  z-index: 8;
+}
+
+.cta-doodle-corazon-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 6px rgba(255, 255, 255, 0.9));
+}
+
+/* ── Capas de ondas de atrás hacia adelante ───────── */
+.inicio-ondas-seccion {
+  position: relative;
+  width: 100%;
+  line-height: 0;
+  margin-top: -65px;
+  z-index: 4;
+}
+
+.inicio-ondas-multicapa-svg {
+  display: block;
+  width: 100%;
+  height: 220px;
+}
+
+/* ── Responsive Móvil ─────────────────────────────── */
+@media (max-width: 900px) {
+  .comofunciona-seccion {
+    padding-top: 30px;
+  }
+
+  .comofunciona-titulo {
+    font-size: 34px;
+    white-space: normal;
+    line-height: 1.15;
+  }
+
+  .comofunciona-subtitulo {
+    font-size: 17px;
+  }
+
+  .comofunciona-rayas-svg {
+    width: 30px;
+    height: 26px;
+  }
+
+  .pasos-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .inicio-paw-lila {
+    display: none;
+  }
+
+  .cta-paw-gris-izq,
+  .cta-paw-verde-der {
+    display: none;
+  }
+
+  .cta-doodle-corazon-wrapper {
+    display: none;
+  }
+
+  .cta-rayas-btn {
+    width: 26px;
+    height: 24px;
+  }
+
+  .btn-adopta-amor {
+    font-size: 20px;
+    padding: 16px 32px;
+    gap: 10px;
+  }
+
+  .inicio-ondas-seccion {
+    margin-top: -42px;
+  }
+
+  .inicio-ondas-multicapa-svg {
+    height: 130px;
+  }
+}
