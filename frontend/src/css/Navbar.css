@@ -1,0 +1,306 @@
+/* ══════════════════════════════════════════════════
+   NAVBAR - Huellas en Casa
+══════════════════════════════════════════════════ */
+.navbar {
+  background: #ffffff;
+  border-bottom: 1px solid #eaefea;
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  box-shadow: 0 2px 10px rgba(27, 42, 74, 0.04);
+}
+
+/* Huellas lilas decorativas que no tocan ningún texto */
+.navbar-paw-lila {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.85;
+}
+
+.navbar-paw-izq-logo {
+  top: 10px;
+  left: 18px;
+  transform: rotate(-25deg);
+}
+
+.navbar-paw-der-registro {
+  top: 14px;
+  right: 18px;
+  transform: rotate(20deg);
+}
+
+.navbar-contenido {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 6px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  position: relative;
+  z-index: 2;
+}
+
+/* ── Marca / Logo ─────────────────────────────────── */
+.navbar-marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 10;
+}
+
+/* Logo dentro de la barra, sin salirse de la línea inferior */
+.navbar-logo-wrapper {
+  position: relative;
+  margin: 0;
+}
+
+.navbar-logo {
+  height: 72px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.1));
+  display: block;
+  transition: transform 0.2s ease;
+}
+
+.navbar-logo:hover {
+  transform: scale(1.03);
+}
+
+.navbar-nombre-bloque {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.navbar-nombre-huellas {
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  font-size: 1.65rem;
+  color: #3E7B2E;
+  letter-spacing: -0.3px;
+}
+
+.navbar-nombre-encasa {
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  font-size: 1.45rem;
+  color: #1B2A4A;
+}
+
+/* ── Enlaces Centrales ────────────────────────────── */
+.navbar-enlaces {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  flex: 1;
+  justify-content: center;
+}
+
+.navbar-link {
+  font-family: 'Fredoka', 'Quicksand', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1B2A4A;
+  text-decoration: none;
+  padding: 10px 4px 12px 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.navbar-link-icono {
+  color: #1B2A4A;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.navbar-link:hover {
+  color: #3E7B2E;
+}
+
+.navbar-link:hover .navbar-link-icono {
+  color: #3E7B2E;
+}
+
+/* Subrayado verde en la página activa */
+.navbar-link-activo {
+  color: #1B2A4A;
+  font-weight: 700;
+}
+
+.navbar-link-activo::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+  background-color: #3E7B2E;
+  border-radius: 4px 4px 0 0;
+}
+
+/* ── Acciones a la Derecha ────────────────────────── */
+.navbar-acciones {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.navbar-btn-buscar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border-radius: 50%;
+  text-decoration: none;
+  transition: background-color 0.2s, transform 0.15s;
+}
+
+.navbar-btn-buscar:hover {
+  background-color: #eaf3e3;
+  transform: scale(1.1);
+}
+
+.navbar-divisor {
+  color: #d0dcd3;
+  font-size: 1.35rem;
+  font-weight: 300;
+  user-select: none;
+  margin: 0 2px;
+}
+
+.navbar-auth-botones {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.navbar-link-login {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  text-decoration: none;
+  font-family: 'Fredoka', 'Quicksand', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #1B2A4A;
+  padding: 8px 14px;
+  border-radius: 20px;
+  transition: all 0.2s;
+}
+
+.navbar-link-login:hover {
+  background-color: #eaf3e3;
+  color: #3E7B2E;
+}
+
+/* Botón Registro grande con ícono de usuario */
+.navbar-btn-registro {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #3E7B2E;
+  color: #ffffff;
+  text-decoration: none;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  font-size: 1.08rem;
+  padding: 11px 26px;
+  border-radius: 50px;
+  box-shadow: 0 4px 12px rgba(62, 123, 46, 0.28);
+  transition: background-color 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+.navbar-btn-registro:hover {
+  background-color: #336525;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(62, 123, 46, 0.38);
+}
+
+/* ── Usuario Autenticado ──────────────────────────── */
+.navbar-auth-usuario {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar-usuario-saludo {
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  color: #1B2A4A;
+  background: #eaf3e3;
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: 1.5px solid #d4e7cb;
+}
+
+.navbar-btn-salir {
+  background: none;
+  border: 1.5px solid #feb2b2;
+  color: #c53030;
+  padding: 7px 16px;
+  border-radius: 20px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s;
+}
+
+.navbar-btn-salir:hover {
+  background: #fde8e4;
+}
+
+/* ── Responsive ──────────────────────────────────── */
+@media (max-width: 990px) {
+  .navbar-paw-lila {
+    display: none;
+  }
+  
+  .navbar-contenido {
+    padding: 8px 16px;
+  }
+  
+  .navbar-enlaces {
+    gap: 18px;
+  }
+  
+  .navbar-link {
+    font-size: 0.98rem;
+  }
+  
+  .navbar-logo {
+    height: 64px;
+    margin-bottom: 0;
+  }
+  
+  .navbar-nombre-huellas {
+    font-size: 1.35rem;
+  }
+  
+  .navbar-nombre-encasa {
+    font-size: 1.15rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar-nombre-bloque {
+    display: none;
+  }
+  
+  .navbar-logo {
+    height: 56px;
+    margin-bottom: 0;
+  }
+}
