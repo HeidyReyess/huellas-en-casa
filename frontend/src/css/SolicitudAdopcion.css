@@ -1,0 +1,353 @@
+/* ══════════════════════════════════════════════════
+   MODAL SOLICITUD ADOPCIÓN - Huellas en Casa
+══════════════════════════════════════════════════ */
+.modal-adopcion-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(30, 58, 52, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 20px;
+  backdrop-filter: blur(2px);
+}
+
+.modal-adopcion-contenedor {
+  background: #ffffff;
+  border-radius: 24px;
+  width: 100%;
+  max-width: 680px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.18);
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-adopcion-encabezado {
+  padding: 20px 24px;
+  border-bottom: 1px solid #edf2ee;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-adopcion-titulo-bloque {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.modal-adopcion-titulo-bloque h3 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.3rem;
+  color: #1e3a34;
+  margin: 0;
+}
+
+.modal-adopcion-btn-cerrar {
+  background: transparent;
+  border: none;
+  color: #718096;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 8px;
+}
+
+.modal-adopcion-btn-cerrar:hover {
+  background: #f0f4f1;
+  color: #1e3a34;
+}
+
+.modal-adopcion-cuerpo {
+  padding: 20px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.modal-adopcion-descripcion {
+  font-size: 0.9rem;
+  color: #5b6f68;
+  margin: 0;
+}
+
+.modal-adopcion-alerta-error {
+  background: #fde8e4;
+  border: 1px solid #f8b4a8;
+  color: #c53030;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 0.88rem;
+}
+
+.modal-adopcion-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.modal-adopcion-fila {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.modal-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #2d3748;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.modal-input,
+.modal-select,
+.modal-textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1.5px solid #dce5df;
+  font-size: 0.9rem;
+  color: #2d3748;
+  background: #ffffff;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.modal-input:focus,
+.modal-select:focus,
+.modal-textarea:focus {
+  border-color: #4a7c44;
+  box-shadow: 0 0 0 3px rgba(74, 124, 68, 0.12);
+}
+
+.modal-checkbox-opciones {
+  display: flex;
+  gap: 8px;
+}
+
+.modal-chip-btn {
+  flex: 1;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1.5px solid #dce5df;
+  background: #ffffff;
+  color: #5b6f68;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.modal-chip-btn.activo {
+  border-color: #4a7c44;
+  background: #eef6f0;
+  color: #4a7c44;
+}
+
+.modal-adopcion-acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.modal-btn-cancelar {
+  background: #f0f4f1;
+  color: #5b6f68;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.modal-btn-cancelar:hover {
+  background: #e2e8e4;
+}
+
+.modal-btn-enviar {
+  background: #4a7c44;
+  color: #ffffff;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.modal-btn-enviar:hover {
+  background: #3b6336;
+}
+
+.modal-btn-enviar:disabled,
+.modal-btn-cancelar:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.modal-adopcion-exito {
+  padding: 40px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.exito-pata {
+  font-size: 3rem;
+}
+
+.modal-adopcion-exito h4 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.4rem;
+  color: #4a7c44;
+  margin: 0;
+}
+
+.modal-adopcion-exito p {
+  color: #5b6f68;
+  margin: 0;
+}
+
+/* ── Lista de chequeo ─────────────────────────────── */
+.sa-seccion {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: #F7FBF4;
+  border: 1px solid #E3F0DA;
+}
+
+.sa-seccion-titulo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #1E6B12;
+}
+
+.sa-input-corto {
+  max-width: 160px;
+}
+
+.sa-casilla {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1.5px solid #dce5df;
+  background: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #2d3748;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.sa-casilla:hover {
+  border-color: #9FD27A;
+}
+
+.sa-casilla.marcada {
+  border-color: #2E9B1E;
+  background: #EEF7E8;
+  color: #1E6B12;
+}
+
+.sa-casilla input {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  accent-color: #2E9B1E;
+  cursor: pointer;
+}
+
+.sa-ayuda {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #4A5A78;
+}
+
+/* Foto del espacio */
+.sa-foto-vacia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 140px;
+  border-radius: 14px;
+  border: 2px dashed #9FD27A;
+  background: #ffffff;
+  color: #1E6B12;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.sa-foto-vacia:hover {
+  background: #EEF7E8;
+}
+
+.sa-foto {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.sa-foto img {
+  display: block;
+  width: 100%;
+  max-height: 260px;
+  object-fit: cover;
+}
+
+.sa-foto-quitar {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #C53030;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sa-nota-revision {
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: #ECEFF8;
+  color: #1B2A4A;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .modal-adopcion-fila {
+    grid-template-columns: 1fr;
+  }
+}

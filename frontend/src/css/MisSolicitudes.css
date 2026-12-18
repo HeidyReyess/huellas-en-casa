@@ -1,0 +1,320 @@
+/* ══════════════════════════════════════════════════
+   MIS SOLICITUDES (adoptante)
+══════════════════════════════════════════════════ */
+.ms-pagina {
+  width: 100%;
+  min-height: calc(100vh - 140px);
+  background: linear-gradient(180deg, #F3FAEE 0%, #ffffff 260px);
+}
+
+.ms-contenedor {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 36px 24px 70px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Encabezado */
+.ms-encabezado {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 22px 26px;
+  border-radius: 26px;
+  background: linear-gradient(90deg, #EEF7E8 0%, #F6FBF2 100%);
+  border: 1px solid #DCEBD0;
+}
+
+.ms-encabezado > div {
+  flex: 1;
+}
+
+.ms-encabezado-icono {
+  width: 80px;
+  height: 80px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #2E9B1E;
+  border: 5px solid #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 18px rgba(46, 155, 30, 0.25);
+}
+
+.ms-titulo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 36px;
+  font-weight: 600;
+  color: #1B2A4A;
+  margin: 0 0 4px;
+}
+
+.ms-subtitulo {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: #1B2A4A;
+  margin: 0;
+}
+
+.ms-btn-actualizar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1.5px solid #2E9B1E;
+  background: #ffffff;
+  color: #1E6B12;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.ms-btn-actualizar:hover {
+  background: #EEF7E8;
+}
+
+.ms-btn-actualizar:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Estados (cargando, vacío, error) */
+.ms-estado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 44px 20px;
+  border-radius: 22px;
+  border: 1.5px dashed #CFE5C0;
+  background: #ffffff;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 18px;
+  color: #1B2A4A;
+  text-align: center;
+}
+
+.ms-estado p {
+  margin: 0;
+}
+
+.ms-estado--error {
+  border-color: #F8B4A8;
+  background: #FFF5F5;
+  color: #C53030;
+}
+
+.ms-btn-ver-mascotas {
+  display: inline-flex;
+  align-items: center;
+  height: 46px;
+  padding: 0 26px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2E8B0E 0%, #3FAA1C 100%);
+  color: #ffffff;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 8px 18px rgba(46, 139, 14, 0.3);
+}
+
+/* Lista */
+.ms-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ms-tarjeta {
+  display: flex;
+  gap: 22px;
+  padding: 16px;
+  border-radius: 22px;
+  background: #ffffff;
+  border: 1px solid #E3F0DA;
+  border-left: 6px solid #F2C94C;
+  box-shadow: 0 8px 22px rgba(27, 42, 74, 0.07);
+}
+
+.ms-tarjeta--aprobada {
+  border-left-color: #2E9B1E;
+}
+
+.ms-tarjeta--rechazada {
+  border-left-color: #E53E3E;
+}
+
+.ms-foto {
+  width: 150px;
+  height: 150px;
+  flex-shrink: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #EEF7E8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ms-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ms-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  justify-content: center;
+}
+
+.ms-info-fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ms-nombre {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 26px;
+  font-weight: 600;
+  color: #1B2A4A;
+  margin: 0;
+}
+
+.ms-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 18px;
+  border-radius: 999px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.ms-badge--pendiente {
+  background: #FDEBA6;
+  color: #A15C07;
+}
+
+.ms-badge--aprobada {
+  background: #DDF3CC;
+  color: #1E6B12;
+}
+
+.ms-badge--rechazada {
+  background: #FDE2E2;
+  color: #C53030;
+}
+
+.ms-tipo {
+  font-family: 'Quicksand', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #4A5A78;
+}
+
+.ms-explicacion {
+  margin: 4px 0 0;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1B2A4A;
+  line-height: 1.45;
+}
+
+.ms-fecha {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #4A5A78;
+}
+
+/* ── Responsive ──────────────────────────────────── */
+@media (max-width: 700px) {
+  .ms-encabezado {
+    flex-direction: column;
+    text-align: center;
+  }
+  .ms-titulo {
+    justify-content: center;
+    font-size: 28px;
+  }
+  .ms-tarjeta {
+    flex-direction: column;
+  }
+  .ms-foto {
+    width: 100%;
+    height: 200px;
+  }
+}
+
+/* En entrevista */
+.ms-tarjeta--entrevista {
+  border-left-color: #2B4C9B;
+}
+
+.ms-badge--entrevista {
+  background: #DCE6FB;
+  color: #2B4C9B;
+}
+
+/* Motivo del rechazo escrito por el admin */
+.ms-motivo-rechazo {
+  margin: 4px 0 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #FFF5F5;
+  border: 1px solid #F8D5CF;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: #C53030;
+  line-height: 1.45;
+}
+
+/* Cita agendada (entrevista o visita) */
+.ms-cita {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 4px 0 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #ECEFF8;
+  border: 1px solid #9DB4EA;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: #2B4C9B;
+  line-height: 1.45;
+}
+
+.ms-cita strong {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 16px;
+}
